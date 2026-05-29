@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lütfen Beni Affet... 🥺</title>
+    <style>
+        /* Tasarım Kodları (CSS) */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #ffe6eb 0%, #e8dbfc 100%); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .card { background: white; padding: 40px 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); text-align: center; max-width: 450px; width: 100%; }
+        .icon-area { font-size: 50px; margin-bottom: 20px; animation: bounce 2s infinite; }
+        h2 { color: #333; font-size: 22px; margin-bottom: 30px; line-height: 1.5; }
+        .btn-group { display: flex; justify-content: center; gap: 15px; }
+        .btn { padding: 12px 35px; font-size: 16px; font-weight: bold; border: none; border-radius: 50px; cursor: pointer; transition: transform 0.2s; }
+        .btn-yes { background-color: #ff4d79; color: white; box-shadow: 0 4px 12px rgba(255, 77, 121, 0.3); }
+        .btn-no { background-color: #6c757d; color: white; box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3); }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="icon-area">❤️</div>
+        <h2 id="siteText">Hâlâ sinirli misin?</h2>
+        <div class="btn-group" id="btnGroup">
+            <button class="btn btn-yes" id="yesBtn" onclick="cevapVer('evet')">Evet</button>
+            <button class="btn btn-no" id="noBtn" onclick="cevapVer('hayır')">Hayır</button>
+        </div>
+    </div>
+
+    <script>
+        // Akış Kodları (JavaScript)
+        let adim = "baslangic";
+        const siteText = document.getElementById("siteText");
+        const btnGroup = document.getElementById("btnGroup");
+
+        function cevapVer(secim) {
+            if (adim === "baslangic") {
+                if (secim === "evet") {
+                    siteText.innerHTML = "Yaptığım hatayı anladım bir daha olmıcak özür dilerim lütfen beni affet";
+                    adim = "sinirli_evet";
+                } else if (secim === "hayır") {
+                    siteText.innerHTML = "Barışalımmı hatamı biliyorum öğrendim";
+                    adim = "sinirli_hayir";
+                }
+            }
+            else if (adim === "sinirli_evet") {
+                if (secim === "evet") {
+                    siteText.innerHTML = "Ne zaman nerede ne yapacağımı öğrendim sadece o an onu anlatmak istedim gerçekten özür dilerim seni seviyorum";
+                    btnGroup.style.display = "none";
+                } else if (secim === "hayır") {
+                    siteText.innerHTML = "Hâlâ sinirli misin?";
+                    adim = "baslangic";
+                }
+            }
+            else if (adim === "sinirli_hayir") {
+                if (secim === "evet") {
+                    siteText.innerHTML = "Mağarada seni bekliyorum yawrumm";
+                    btnGroup.style.display = "none";
+                } else if (secim === "hayır") {
+                    siteText.innerHTML = "Seni seviyorum yaptığım mallık için gerçekten üzgünüm";
+                    btnGroup.style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
